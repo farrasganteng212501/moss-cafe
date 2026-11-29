@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moss Café — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-ivory: #FAF6F0;
+      --bg-cream: #F3EDE3;
+      --bg-card: #FFFDF9;
+      --bg-moss: #2E3E26;
+      --bg-moss-hover: #23311D;
+      --bg-moss-soft: #E9EFE5;
+      --text-ink: #1F241B;
+      --text-body: #4E5247;
+      --text-muted: #76786D;
+      --text-moss: #314628;
+      --border-hairline: #E6DFD3;
+      --border-strong: #C9C1B3;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-ivory);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      background: rgba(250, 246, 240, 0.92);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+    }
+
+    .brand-italic { font-style: italic; color: var(--text-moss); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary { background: var(--bg-moss); color: #FAF6F0; }
+    .btn-primary:hover { background: var(--bg-moss-hover); }
+    .btn-outline { border: 1px solid var(--border-strong); color: var(--text-ink); }
+    .btn-outline:hover { background: var(--bg-cream); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+    .btn-danger { border: 1px solid #E3C3BC; color: #9A3B2B; }
+    .btn-danger:hover { background: #FCEEEB; }
+
+    /* Setup & Login Card */
+    .center-wrap {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: 0 16px 40px rgba(34, 42, 28, 0.06);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-ink);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--bg-moss);
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      background: #FCEEEB;
+      color: #8F3223;
+      border: 1px solid #EBC7BF;
+      display: none;
+    }
+
+    .alert-box.show { display: block; }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+      padding: 36px 0 72px;
+    }
+
+    .dashboard.show { display: block; }
+
+    .dash-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .stat-card-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .stat-card-value {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: var(--text-moss);
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .panel-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-pill {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .tab-pill.active {
+      background: var(--bg-moss);
+      border-color: var(--bg-moss);
+      color: #FAF6F0;
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .status-pending { background: #F7EED8; color: #8A6116; }
+    .status-confirmed { background: var(--bg-moss-soft); color: var(--text-moss); }
+    .status-cancelled { background: #F8E3DF; color: #9A3B2B; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .menu-manager-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu-manager-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span>Moss <span class="brand-italic">Café</span></span>
+        <span style="font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-left: 6px;">Admin</span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="index.html" class="btn btn-outline btn-sm">&larr; View Website</a>
+        <button type="button" id="logoutBtn" class="btn btn-primary btn-sm" style="display: none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SETUP NOTICE (shown if firebase-config.js still has placeholder values) -->
+  <section class="center-wrap" id="setupView" style="display: none;">
+    <div class="auth-card">
+      <p class="eyebrow">Firebase Setup Required</p>
+      <h1 class="serif-title" style="font-size: 2rem; margin: 8px 0 12px;">
+        Connect <span class="brand-italic">Firebase</span> first
+      </h1>
+      <p style="font-size: 0.9rem; color: var(--text-body); margin-bottom: 16px;">
+        Open <code>firebase-config.js</code> and paste your Firebase Spark (Free) project keys, then reload this page.
+      </p>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 20px;">
+        See <code>DEPLOY_GUIDE.md</code> for the 5-minute step-by-step guide (100% free, no credit card needed).
+      </p>
+      <a href="index.html" class="btn btn-primary" style="width: 100%;">Back to Website</a>
+    </div>
+  </section>
+
+  <!-- LOGIN VIEW -->
+  <section class="center-wrap" id="loginView" style="display: none;">
+    <div class="auth-card">
+      <p class="eyebrow">Staff Access</p>
+      <h1 class="serif-title" style="font-size: 2.2rem; margin: 6px 0 8px;">
+        Admin <span class="brand-italic">Sign In</span>
+      </h1>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Sign in with your Firebase Authentication admin account.
+      </p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" required placeholder="admin@mosscafe.id" />
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••" />
+        </div>
+
+        <div class="alert-box" id="loginError"></div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 12px;">
+          Sign In &rarr;
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main class="dashboard" id="dashboardView">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <p class="eyebrow">Live Firestore Backend</p>
+          <h1 class="serif-title" style="font-size: 2.6rem; margin-top: 6px;">
+            Café <span class="brand-italic">Operations</span>
+          </h1>
+        </div>
+        <span id="adminUserLabel" style="font-size: 0.84rem; color: var(--text-muted);"></span>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Bookings</div>
+          <div class="stat-card-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Pending</div>
+          <div class="stat-card-value" id="statPending">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Confirmed</div>
+          <div class="stat-card-value" id="statConfirmed">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Total Guests</div>
+          <div class="stat-card-value" id="statGuests">0</div>
+        </div>
+      </div>
+
+      <!-- MAIN SECTION SWITCHER -->
+      <div class="panel-tabs">
+        <button type="button" class="tab-pill active" data-section="reservations">Table Reservations</button>
+        <button type="button" class="tab-pill" data-section="menu">Dynamic Menu (Firestore)</button>
+      </div>
+
+      <!-- RESERVATIONS SECTION -->
+      <section id="sectionReservations">
+        <div class="panel-tabs" style="margin-bottom: 14px;">
+          <button type="button" class="tab-pill active" data-filter="all">All</button>
+          <button type="button" class="tab-pill" data-filter="pending">Pending</button>
+          <button type="button" class="tab-pill" data-filter="confirmed">Confirmed</button>
+          <button type="button" class="tab-pill" data-filter="cancelled">Cancelled</button>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Guest</th>
+                <th>Schedule</th>
+                <th>Seating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reservationsBody">
+              <tr><td colspan="6" class="empty-state">Loading reservations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MENU MANAGER SECTION -->
+      <section id="sectionMenu" style="display: none;">
+        <div class="menu-manager-grid">
+          <div class="card-box">
+            <p class="eyebrow">Add Item</p>
+            <h2 class="serif-title" style="font-size: 1.8rem; margin: 4px 0 10px;">New Menu Item</h2>
+            <form id="menuForm">
+              <div class="form-group">
+                <label for="menuCategory">Category</label>
+                <select id="menuCategory">
+                  <option value="coffee">Specialty Coffee</option>
+                  <option value="matcha">Matcha &amp; Botanicals</option>
+                  <option value="bakery">Fresh Bakery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="menuName">Item Name</label>
+                <input type="text" id="menuName" required placeholder="e.g. Pistachio Oat Latte" />
+              </div>
+              <div class="form-group">
+                <label for="menuPrice">Price</label>
+                <input type="text" id="menuPrice" required placeholder="e.g. Rp 52k" />
+              </div>
+              <div class="form-group">
+                <label for="menuDesc">Description</label>
+                <input type="text" id="menuDesc" placeholder="Short tasting note..." />
+              </div>
+              <div class="form-group">
+                <label for="menuBadge">Badge (Optional)</label>
+                <input type="text" id="menuBadge" placeholder="e.g. House Favorite" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 18px;">
+                Save to Firestore &rarr;
+              </button>
+            </form>
+          </div>
+
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Item</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="menuBody">
+                <tr><td colspan="4" class="empty-state">No custom Firestore menu items yet. (Website uses built-in menu until you add items here.)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
+
+    const setupView = document.getElementById('setupView');
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const adminUserLabel = document.getElementById('adminUserLabel');
+
+    let currentFilter = 'all';
+    let allReservations = [];
+    let unsubReservations = null;
+    let unsubMenu = null;
+
+    if (!isFirebaseConfigured()) {
+      setupView.style.display = 'flex';
+    } else {
+      bootAdmin();
+    }
+
+    async function bootAdmin() {
+      const [{ initializeApp }, authApi, firestoreApi] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')
+      ]);
+
+      const app = initializeApp(firebaseConfig);
+      const auth = authApi.getAuth(app);
+      const db = firestoreApi.getFirestore(app);
+
+      // Auth state listener
+      authApi.onAuthStateChanged(auth, (user) => {
+        if (user) {
+          loginView.style.display = 'none';
+          dashboardView.classList.add('show');
+          logoutBtn.style.display = 'inline-flex';
+          adminUserLabel.textContent = `Signed in as ${user.email}`;
+          subscribeData(db, firestoreApi);
+        } else {
+          dashboardView.classList.remove('show');
+          logoutBtn.style.display = 'none';
+          loginView.style.display = 'flex';
+          if (unsubReservations) unsubReservations();
+          if (unsubMenu) unsubMenu();
+        }
+      });
+
+      // Login
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.remove('show');
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Signing in...';
+
+        try {
+          const email = document.getElementById('adminEmail').value.trim();
+          const password = document.getElementById('adminPassword').value;
+          await authApi.signInWithEmailAndPassword(auth, email, password);
+        } catch (err) {
+          loginError.textContent = 'Invalid email or password. Make sure the account exists in Firebase Authentication.';
+          loginError.classList.add('show');
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.innerHTML = 'Sign In &rarr;';
+        }
+      });
+
+      // Logout
+      logoutBtn.addEventListener('click', () => authApi.signOut(auth));
+
+      // Add Menu Item
+      document.getElementById('menuForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const category = document.getElementById('menuCategory').value;
+        const name = document.getElementById('menuName').value.trim();
+        const price = document.getElementById('menuPrice').value.trim();
+        const desc = document.getElementById('menuDesc').value.trim();
+        const badge = document.getElementById('menuBadge').value.trim();
+
+        await firestoreApi.addDoc(firestoreApi.collection(db, 'menu'), {
+          category, name, price, desc, badge,
+          createdAt: firestoreApi.serverTimestamp()
+        });
+        e.target.reset();
+      });
+
+      // Reservation actions (delegated)
+      document.getElementById('reservationsBody').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        const ref = firestoreApi.doc(db, 'reservations', id);
+
+        if (action === 'confirm') {
+          await firestoreApi.updateDoc(ref, { status: 'confirmed' });
+        } else if (action === 'cancel') {
+          await firestoreApi.updateDoc(ref, { status: 'cancelled' });
+        } else if (action === 'delete') {
+          if (confirm('Delete this reservation permanently?')) {
+            await firestoreApi.deleteDoc(ref);
+          }
+        }
+      });
+
+      // Delete menu item
+      document.getElementById('menuBody').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-delete-menu]');
+        if (!btn) return;
+        await firestoreApi.deleteDoc(firestoreApi.doc(db, 'menu', btn.dataset.deleteMenu));
+      });
+    }
+
+    function subscribeData(db, firestoreApi) {
+      const q = firestoreApi.query(
+        firestoreApi.collection(db, 'reservations'),
+        firestoreApi.orderBy('createdAt', 'desc')
+      );
+
+      unsubReservations = firestoreApi.onSnapshot(q, (snap) => {
+        allReservations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStats();
+        renderReservations();
+      });
+
+      unsubMenu = firestoreApi.onSnapshot(firestoreApi.collection(db, 'menu'), (snap) => {
+        const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const tbody = document.getElementById('menuBody');
+        if (items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No custom Firestore menu items yet. (Website uses built-in menu until you add items here.)</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(item => `
+          <tr>
+            <td style="text-transform: capitalize;">${escapeHtml(item.category)}</td>
+            <td>
+              <strong>${escapeHtml(item.name)}</strong>
+              ${item.desc ? `<div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(item.desc)}</div>` : ''}
+            </td>
+            <td>${escapeHtml(item.price)}</td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" data-delete-menu="${item.id}">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function renderStats() {
+      document.getElementById('statTotal').textContent = allReservations.length;
+      document.getElementById('statPending').textContent = allReservations.filter(r => r.status === 'pending').length;
+      document.getElementById('statConfirmed').textContent = allReservations.filter(r => r.status === 'confirmed').length;
+      const totalGuests = allReservations
+        .filter(r => r.status !== 'cancelled')
+        .reduce((sum, r) => sum + (Number(r.guests) || 0), 0);
+      document.getElementById('statGuests').textContent = totalGuests;
+    }
+
+    function formatWaLink(r) {
+      let digits = String(r.phone || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      const msg = encodeURIComponent(
+        `Halo ${r.name}, reservasi Anda di Moss Café (${r.bookingCode}) untuk ${r.guests} orang pada ${r.date} pukul ${r.time} (${r.seating}) telah kami konfirmasi. Sampai jumpa!`
+      );
+      return `https://wa.me/${digits}?text=${msg}`;
+    }
+
+    function renderReservations() {
+      const tbody = document.getElementById('reservationsBody');
+      const filtered = currentFilter === 'all'
+        ? allReservations
+        : allReservations.filter(r => r.status === currentFilter);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No reservations found in this view.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.bookingCode || '-')}</strong></td>
+          <td>
+            <strong>${escapeHtml(r.name)}</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(r.phone)}</div>
+            ${r.notes ? `<div style="font-size:0.78rem;color:var(--text-moss);margin-top:3px;">Note: ${escapeHtml(r.notes)}</div>` : ''}
+          </td>
+          <td>
+            ${escapeHtml(r.date)}<br />
+            <span style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(r.time)} &bull; ${escapeHtml(String(r.guests))} guest(s)</span>
+          </td>
+          <td>${escapeHtml(r.seating)}</td>
+          <td><span class="status-badge status-${escapeHtml(r.status || 'pending')}">${escapeHtml(r.status || 'pending')}</span></td>
+          <td>
+            <div class="action-row">
+              ${r.status !== 'confirmed' ? `<button type="button" class="btn btn-primary btn-sm" data-action="confirm" data-id="${r.id}">Confirm</button>` : ''}
+              ${r.status !== 'cancelled' ? `<button type="button" class="btn btn-outline btn-sm" data-action="cancel" data-id="${r.id}">Cancel</button>` : ''}
+              <a href="${formatWaLink(r)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+              <button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="${r.id}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Section tabs
+    document.querySelectorAll('[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-section]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.section;
+        document.getElementById('sectionReservations').style.display = target === 'reservations' ? 'block' : 'none';
+        document.getElementById('sectionMenu').style.display = target === 'menu' ? 'block' : 'none';
+      });
+    });
+
+    // Status filter tabs
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderReservations();
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
+
