@@ -933,9 +933,9 @@
         </div>
 
         <div class="menu-manager-grid">
-          <div class="card-box">
-            <p class="eyebrow">Tambah Menu</p>
-            <h2 class="serif-title" style="font-size: 1.8rem; margin: 4px 0 12px;">Item Menu Baru</h2>
+          <div class="card-box" id="menuFormCard">
+            <p class="eyebrow" id="menuFormEyebrow">Tambah Menu</p>
+            <h2 class="serif-title" id="menuFormTitle" style="font-size: 1.8rem; margin: 4px 0 12px;">Item Menu Baru</h2>
             <form id="menuForm">
               <div class="form-group">
                 <label for="menuCategory">Kategori</label>
@@ -961,8 +961,11 @@
                 <label for="menuBadge">Badge (Opsional)</label>
                 <input type="text" id="menuBadge" placeholder="cth. House Favorite" />
               </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+              <button type="submit" id="menuSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
                 Tambahkan ke Menu &rarr;
+              </button>
+              <button type="button" id="cancelEditMenuBtn" class="btn btn-outline" style="width: 100%; margin-top: 8px; display: none;">
+                Batal Edit
               </button>
             </form>
           </div>
@@ -1021,6 +1024,8 @@
     let firestoreApi = null;
     let currentFilter = 'all';
     let allReservations = [];
+    let allMenuItems = [];
+    let editingMenuId = null;
     let currentConfig = mergeSiteConfig(DEFAULT_SITE_CONFIG);
     let unsubReservations = null;
     let unsubMenu = null;
@@ -1089,19 +1094,44 @@
 
       logoutBtn.addEventListener('click', () => authApi.signOut(auth));
 
-      // Menu Add
+      function resetMenuFormMode() {
+        editingMenuId = null;
+        document.getElementById('menuForm').reset();
+        document.getElementById('menuFormEyebrow').textContent = 'Tambah Menu';
+        document.getElementById('menuFormTitle').textContent = 'Item Menu Baru';
+        document.getElementById('menuSubmitBtn').innerHTML = 'Tambahkan ke Menu &rarr;';
+        document.getElementById('cancelEditMenuBtn').style.display = 'none';
+        renderMenuTable();
+      }
+
+      document.getElementById('cancelEditMenuBtn').addEventListener('click', resetMenuFormMode);
+
+      // Menu Add / Edit
       document.getElementById('menuForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        await firestoreApi.addDoc(firestoreApi.collection(db, 'menu'), {
+        const data = {
           category: document.getElementById('menuCategory').value,
           name: document.getElementById('menuName').value.trim(),
           price: document.getElementById('menuPrice').value.trim(),
           desc: document.getElementById('menuDesc').value.trim(),
-          badge: document.getElementById('menuBadge').value.trim(),
-          createdAt: firestoreApi.serverTimestamp()
-        });
-        e.target.reset();
-        showToast('Menu baru ditambahkan!');
+          badge: document.getElementById('menuBadge').value.trim()
+        };
+
+        if (editingMenuId) {
+          await firestoreApi.updateDoc(firestoreApi.doc(db, 'menu', editingMenuId), {
+            ...data,
+            updatedAt: firestoreApi.serverTimestamp()
+          });
+          resetMenuFormMode();
+          showToast('Perubahan menu disimpan!');
+        } else {
+          await firestoreApi.addDoc(firestoreApi.collection(db, 'menu'), {
+            ...data,
+            createdAt: firestoreApi.serverTimestamp()
+          });
+          e.target.reset();
+          showToast('Menu baru ditambahkan!');
+        }
       });
 
       // Seed default menu
@@ -1127,11 +1157,33 @@
         else if (action === 'delete' && confirm('Hapus reservasi ini permanen?')) await firestoreApi.deleteDoc(ref);
       });
 
-      // Menu delete
+      // Menu edit & delete
       document.getElementById('menuBody').addEventListener('click', async (e) => {
-        const btn = e.target.closest('button[data-delete-menu]');
-        if (!btn) return;
-        await firestoreApi.deleteDoc(firestoreApi.doc(db, 'menu', btn.dataset.deleteMenu));
+        const editBtn = e.target.closest('button[data-edit-menu]');
+        if (editBtn) {
+          const item = allMenuItems.find(m => m.id === editBtn.dataset.editMenu);
+          if (!item) return;
+          editingMenuId = item.id;
+          document.getElementById('menuCategory').value = item.category || 'coffee';
+          document.getElementById('menuName').value = item.name || '';
+          document.getElementById('menuPrice').value = item.price || '';
+          document.getElementById('menuDesc').value = item.desc || '';
+          document.getElementById('menuBadge').value = item.badge || '';
+          document.getElementById('menuFormEyebrow').textContent = 'Edit Menu';
+          document.getElementById('menuFormTitle').textContent = 'Ubah Item Menu';
+          document.getElementById('menuSubmitBtn').innerHTML = 'Simpan Perubahan Menu &rarr;';
+          document.getElementById('cancelEditMenuBtn').style.display = 'inline-flex';
+          renderMenuTable();
+          document.getElementById('menuFormCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          document.getElementById('menuName').focus();
+          return;
+        }
+
+        const delBtn = e.target.closest('button[data-delete-menu]');
+        if (!delBtn) return;
+        const delId = delBtn.dataset.deleteMenu;
+        await firestoreApi.deleteDoc(firestoreApi.doc(db, 'menu', delId));
+        if (editingMenuId === delId) resetMenuFormMode();
         showToast('Item menu dihapus.');
       });
     }
@@ -1494,25 +1546,34 @@
       });
 
       unsubMenu = firestoreApi.onSnapshot(firestoreApi.collection(db, 'menu'), (snap) => {
-        const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const tbody = document.getElementById('menuBody');
-        if (items.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Belum ada menu di Firestore. Klik "Import 16 Menu Bawaan" atau tambah menu baru di kiri.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = items.map(item => `
-          <tr>
-            <td style="text-transform: capitalize;">${escapeHtml(item.category)}</td>
-            <td>
-              <strong>${escapeHtml(item.name)}</strong>
-              ${item.badge ? `<span style="margin-left:6px;font-size:0.7rem;padding:2px 7px;border-radius:99px;background:var(--bg-moss-soft);color:var(--text-moss);">${escapeHtml(item.badge)}</span>` : ''}
-              ${item.desc ? `<div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(item.desc)}</div>` : ''}
-            </td>
-            <td>${escapeHtml(item.price)}</td>
-            <td><button type="button" class="btn btn-danger btn-sm" data-delete-menu="${item.id}">Hapus</button></td>
-          </tr>
-        `).join('');
+        allMenuItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderMenuTable();
       });
+    }
+
+    function renderMenuTable() {
+      const tbody = document.getElementById('menuBody');
+      if (allMenuItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Belum ada menu di Firestore. Klik "Import 16 Menu Bawaan" atau tambah menu baru di kiri.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = allMenuItems.map(item => `
+        <tr style="${editingMenuId === item.id ? 'background: var(--bg-moss-soft);' : ''}">
+          <td style="text-transform: capitalize;">${escapeHtml(item.category)}</td>
+          <td>
+            <strong>${escapeHtml(item.name)}</strong>
+            ${item.badge ? `<span style="margin-left:6px;font-size:0.7rem;padding:2px 7px;border-radius:99px;background:var(--bg-moss-soft);color:var(--text-moss);">${escapeHtml(item.badge)}</span>` : ''}
+            ${item.desc ? `<div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(item.desc)}</div>` : ''}
+          </td>
+          <td style="white-space: nowrap;">${escapeHtml(item.price)}</td>
+          <td>
+            <div class="action-row">
+              <button type="button" class="btn btn-outline btn-sm" data-edit-menu="${item.id}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-delete-menu="${item.id}">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
     }
 
     function renderStats() {
