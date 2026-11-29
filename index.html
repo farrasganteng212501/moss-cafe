@@ -14,25 +14,25 @@
        DESIGN TOKENS — WARM IVORY & MOSS GREEN
        ========================================= */
     :root {
-      --bg-ivory: #FAF6F0;
-      --bg-cream: #F3EDE3;
-      --bg-card: #F5EFE6;
-      --bg-moss: #2E3E26;
-      --bg-moss-hover: #23311D;
-      --bg-moss-soft: #E9EFE5;
-      --text-ink: #1F241B;
-      --text-body: #4E5247;
-      --text-muted: #76786D;
-      --text-moss: #314628;
-      --border-hairline: #E6DFD3;
-      --border-strong: #C9C1B3;
-      --shadow-soft: 0 12px 36px rgba(34, 42, 28, 0.06);
-      --shadow-card: 0 8px 24px rgba(34, 42, 28, 0.05);
+      --bg-ivory: #FDF8F3;
+      --bg-cream: #F5E8DC;
+      --bg-card: #F6ECE2;
+      --bg-moss: #8E442D;
+      --bg-moss-hover: #733522;
+      --bg-moss-soft: #F4E4DC;
+      --text-ink: #2B1D17;
+      --text-body: #58473F;
+      --text-muted: #826E64;
+      --text-moss: #8E442D;
+      --border-hairline: #E9DDD1;
+      --border-strong: #CEBEB0;
+      --shadow-soft: 0 12px 36px rgba(43, 29, 23, 0.07);
+      --shadow-card: 0 8px 24px rgba(43, 29, 23, 0.05);
       --radius-sm: 12px;
       --radius-md: 18px;
       --radius-lg: 24px;
       --radius-pill: 999px;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'DM Serif Display', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --container-max: 1180px;
       --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -591,8 +591,8 @@
       min-height: 350px;
       display: flex;
       align-items: center;
-      background-color: #24331D;
-      box-shadow: 0 20px 44px rgba(34, 46, 26, 0.14);
+      background-color: #361C14;
+      box-shadow: 0 20px 44px rgba(43, 24, 16, 0.16);
     }
 
     .botanical-banner-bg {
@@ -613,10 +613,10 @@
       inset: 0;
       background: linear-gradient(
         92deg,
-        rgba(34, 48, 27, 0.96) 0%,
-        rgba(39, 55, 31, 0.88) 38%,
-        rgba(39, 55, 31, 0.28) 65%,
-        rgba(39, 55, 31, 0.04) 100%
+        rgba(46, 22, 15, 0.96) 0%,
+        rgba(64, 30, 20, 0.88) 40%,
+        rgba(64, 30, 20, 0.28) 68%,
+        rgba(64, 30, 20, 0.05) 100%
       );
       z-index: 1;
     }
@@ -1145,17 +1145,17 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#home" class="active">Beranda</a></li>
           <li><a href="#menu">Menu</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#gallery">Live Band</a></li>
+          <li><a href="#contact">Kontak</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <button type="button" class="btn btn-primary" data-open-reserve>
-          Reserve a Table
+          Reservasi / Service
           <span aria-hidden="true">&rarr;</span>
         </button>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
@@ -1169,13 +1169,13 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#home">Home</a>
+      <a href="#home">Beranda</a>
       <a href="#menu">Menu</a>
-      <a href="#about">About</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">Tentang</a>
+      <a href="#gallery">Live Band</a>
+      <a href="#contact">Kontak</a>
       <button type="button" class="btn btn-primary" style="margin-top: 6px;" data-open-reserve>
-        Reserve a Table &rarr;
+        Reservasi / Service &rarr;
       </button>
     </div>
   </header>
@@ -1184,27 +1184,27 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="home">
       <div class="hero-bg">
-        <img id="cmsHeroImg" src="assets/hero-cafe.jpg" alt="Sunlit interior of Moss Café with hanging greenery, rattan chair, and ceramic latte cup" />
+        <img id="cmsHeroImg" src="assets/elsha-hero.jpg" alt="Suasana hangat Elsha78 Café dengan meja nongkrong, minuman dingin, dan sudut akustik live band" />
       </div>
       <div class="hero-overlay"></div>
 
       <div class="container">
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow" id="cmsHeroEyebrow">
-            COFFEE &bull; BAKERY &bull; PLANTS
+            PEMPEK / TEKWAN &bull; SOFTDRINK &bull; LIVE BAND &bull; SERVICE CENTRE
           </p>
           <h1 class="serif-title hero-title">
-            <span data-brand-reg>Moss</span> <span class="serif-italic" data-brand-it>Café</span>
+            <span data-brand-reg>Elsha78</span> <span class="serif-italic" data-brand-it>Café</span>
           </h1>
           <p class="hero-desc" id="cmsHeroDesc">
-            A calm café with good coffee, fresh bakes and plenty of green.
+            Tempat nongkrong yang asik buat ngumpul dan seru-seruan bareng teman, keluarga, maupun sejawat dengan hidangan kuliner khas Palembang, Live Band, dan pojok Service Centre profesional.
           </p>
           <div class="hero-cta">
             <a href="#menu" class="btn btn-primary">
-              <span id="cmsHeroPrimaryBtn">Visit Menu</span> <span aria-hidden="true">&rarr;</span>
+              <span id="cmsHeroPrimaryBtn">Lihat Menu</span> <span aria-hidden="true">&rarr;</span>
             </a>
             <a href="#gallery" class="btn btn-outline" id="cmsHeroSecondaryBtn">
-              Our Space
+              Ruang &amp; Live Band
             </a>
           </div>
         </div>
@@ -1212,50 +1212,46 @@
     </section>
 
     <!-- ================= 4-COLUMN FEATURE STRIP ================= -->
-    <section class="features-strip" aria-label="Café Highlights">
+    <section class="features-strip" aria-label="Keunggulan Elsha78 Café">
       <div class="container">
         <div class="features-grid">
-          <a href="#menu" class="feature-item" data-jump-menu="coffee">
+          <a href="#menu" class="feature-item" data-jump-menu="bakery">
             <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 14h15v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-6Z" />
-              <path d="M21 15h2.5a3.5 3.5 0 0 1 0 7H21" />
-              <path d="M11 9.5c0-1.5 1.2-2 1.2-3.5" />
-              <path d="M15.5 9.5c0-1.5 1.2-2 1.2-3.5" />
-              <line x1="5" y1="27" x2="22" y2="27" />
+              <path d="M5 16h22a11 11 0 0 1-22 0Z" />
+              <line x1="11" y1="27" x2="21" y2="27" />
+              <path d="M11 11c0-1.5 1.2-2 1.2-3.5" />
+              <path d="M16 11c0-1.5 1.2-2 1.2-3.5" />
+              <path d="M21 11c0-1.5 1.2-2 1.2-3.5" />
             </svg>
-            <span class="feature-label" data-feature-idx="0">Specialty Coffee</span>
+            <span class="feature-label" data-feature-idx="0">Pempek &amp; Tekwan</span>
           </a>
 
-          <a href="#bakery" class="feature-item" data-jump-menu="bakery">
+          <a href="#menu" class="feature-item" data-jump-menu="coffee">
             <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 21c0-5.5 4.5-10 10-10s10 4.5 10 10c0 1.4-1.1 2.5-2.5 2.5h-15C7.1 23.5 6 22.4 6 21Z" />
-              <path d="M12.5 11.7c-1 3.4-1 7.6 0 11.8" />
-              <path d="M19.5 11.7c1 3.4 1 7.6 0 11.8" />
-              <path d="M9 14.5c-.8 2.5-.8 6 .4 9" />
-              <path d="M23 14.5c.8 2.5.8 6-.4 9" />
+              <path d="M10 11h12l-1.5 15h-9L10 11Z" />
+              <path d="M8.5 11h15" />
+              <path d="M16 11V6l4-1.5" />
+              <path d="M11.5 17h9" />
             </svg>
-            <span class="feature-label" data-feature-idx="1">Fresh Bakes</span>
+            <span class="feature-label" data-feature-idx="1">Kopi &amp; Softdrink</span>
           </a>
 
           <a href="#gallery" class="feature-item">
             <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 26V13" />
-              <path d="M16 17c-4.8 0-8.5-3.2-8.5-8.5 5 0 8.5 3.2 8.5 8.5Z" />
-              <path d="M16 14.5c4.8 0 8.5-3.2 8.5-8.5-5 0-8.5 3.2-8.5 8.5Z" />
+              <path d="M13 23V9l11-2.5V20" />
+              <circle cx="10" cy="23" r="3" />
+              <circle cx="21" cy="20" r="3" />
+              <line x1="13" y1="13" x2="24" y2="10.5" />
             </svg>
-            <span class="feature-label" data-feature-idx="2">Indoor Greenery</span>
+            <span class="feature-label" data-feature-idx="2">Live Band</span>
           </a>
 
-          <button type="button" class="feature-item" data-open-reserve>
+          <a href="#menu" class="feature-item" data-jump-menu="matcha">
             <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="7" width="14" height="9" rx="2" />
-              <path d="M8 16h16v3H8z" />
-              <path d="M10 19l-1 7" />
-              <path d="M22 19l1 7" />
-              <line x1="9.5" y1="23" x2="22.5" y2="23" />
+              <path d="M21.5 7.5a5 5 0 0 0-6.7 6.3l-6.6 6.6a2 2 0 0 0 2.8 2.8l6.6-6.6a5 5 0 0 0 6.3-6.7l-2.6 2.6-2.4-2.4 2.6-2.6Z" />
             </svg>
-            <span class="feature-label" data-feature-idx="3">Cozy Seating</span>
-          </button>
+            <span class="feature-label" data-feature-idx="3">Service Centre</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1336,10 +1332,10 @@
           </p>
         </div>
 
-        <div class="menu-tabs" role="tablist" aria-label="Menu categories">
-          <button type="button" class="menu-tab active" data-category="coffee" role="tab" aria-selected="true">Specialty Coffee</button>
-          <button type="button" class="menu-tab" data-category="matcha" role="tab" aria-selected="false">Matcha &amp; Botanicals</button>
-          <button type="button" class="menu-tab" data-category="bakery" role="tab" aria-selected="false">Fresh Bakery</button>
+        <div class="menu-tabs" role="tablist" aria-label="Kategori Menu dan Layanan">
+          <button type="button" class="menu-tab active" data-category="bakery" role="tab" aria-selected="true">Kuliner Palembang</button>
+          <button type="button" class="menu-tab" data-category="coffee" role="tab" aria-selected="false">Kopi &amp; Softdrink</button>
+          <button type="button" class="menu-tab" data-category="matcha" role="tab" aria-selected="false">Service Centre</button>
         </div>
 
         <div class="menu-list reveal" id="menuList" role="tabpanel">
@@ -1469,68 +1465,69 @@
       </button>
 
       <div id="reserveFormContainer">
-        <p class="eyebrow">Table Reservation</p>
+        <p class="eyebrow">Reservasi &amp; Booking Service</p>
         <h3 class="serif-title" id="reserveTitle" style="font-size: 2.2rem; margin-top: 6px;">
-          Reserve your <span class="serif-italic">spot</span>
+          Pesan <span class="serif-italic">tempatmu</span>
         </h3>
 
         <form id="reserveForm" class="form-grid">
           <div class="form-group">
-            <label for="guestName">Full Name</label>
-            <input type="text" id="guestName" required minlength="2" maxlength="80" placeholder="e.g. Nadia Pratama" />
+            <label for="guestName">Nama Lengkap</label>
+            <input type="text" id="guestName" required minlength="2" maxlength="80" placeholder="cth. Budi Santoso" />
           </div>
 
           <div class="form-group">
-            <label for="guestPhone">WhatsApp / Phone</label>
-            <input type="tel" id="guestPhone" required minlength="6" maxlength="25" placeholder="e.g. 0812-3456-7890" />
+            <label for="guestPhone">WhatsApp / No. HP</label>
+            <input type="tel" id="guestPhone" required minlength="6" maxlength="25" placeholder="cth. 0812-3456-7890" />
           </div>
 
           <div class="form-group">
-            <label for="reserveDate">Date</label>
+            <label for="reserveDate">Tanggal</label>
             <input type="date" id="reserveDate" required />
           </div>
 
           <div class="form-group">
-            <label for="reserveTime">Time</label>
+            <label for="reserveTime">Jam Kedatangan</label>
             <select id="reserveTime" required>
-              <option value="09:00">09:00 AM</option>
-              <option value="10:30" selected>10:30 AM</option>
-              <option value="13:00">01:00 PM</option>
-              <option value="15:30">03:30 PM</option>
-              <option value="17:00">05:00 PM</option>
+              <option value="11:00">11:00 WIB</option>
+              <option value="14:00">14:00 WIB</option>
+              <option value="17:00">17:00 WIB</option>
+              <option value="19:30" selected>19:30 WIB (Live Band)</option>
+              <option value="21:00">21:00 WIB</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="guestCount">Guests</label>
+            <label for="guestCount">Jumlah Orang</label>
             <select id="guestCount">
-              <option value="1">1 Guest</option>
-              <option value="2" selected>2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="6">5–6 Guests</option>
+              <option value="1">1 Orang</option>
+              <option value="2" selected>2 Orang</option>
+              <option value="4">3–4 Orang</option>
+              <option value="6">5–6 Orang</option>
+              <option value="10">Rombongan (7–10)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="seatingPref">Seating</label>
+            <label for="seatingPref">Area / Layanan</label>
             <select id="seatingPref">
-              <option value="Sunlit Window">Sunlit Window</option>
-              <option value="Greenery Arch Nook">Greenery Arch Nook</option>
-              <option value="Coffee Bar">Coffee Bar</option>
+              <option value="Area Live Band">Area Live Band</option>
+              <option value="Pojok Nongkrong Indoor">Pojok Nongkrong Indoor</option>
+              <option value="Meja Keluarga / Grup">Meja Keluarga / Grup</option>
+              <option value="Pojok Service Centre (HP / Laptop / PC)">Pojok Service Centre (HP/Laptop/PC)</option>
             </select>
           </div>
 
           <div class="form-group full">
-            <label for="guestNotes">Special Request (Optional)</label>
-            <input type="text" id="guestNotes" maxlength="160" placeholder="e.g. Baby chair, oat milk preference, quiet corner" />
+            <label for="guestNotes">Catatan / Keluhan Device (Opsional)</label>
+            <input type="text" id="guestNotes" maxlength="160" placeholder="cth. Dekat panggung, atau keluhan LCD HP / upgrade SSD laptop" />
           </div>
 
           <p id="reserveError" class="form-group full" style="display: none; color: #9A3B2B; font-size: 0.84rem; margin-top: 2px;"></p>
 
           <div class="form-group full" style="margin-top: 6px;">
             <button type="submit" id="reserveSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 14px;">
-              Confirm Reservation &rarr;
+              Konfirmasi Reservasi &rarr;
             </button>
           </div>
         </form>
@@ -1543,18 +1540,18 @@
           </svg>
         </div>
         <h3 class="serif-title" style="font-size: 2rem; margin-bottom: 10px;">
-          We've saved your <span class="serif-italic">table</span>
+          Reservasi <span class="serif-italic">diterima!</span>
         </h3>
         <div id="reserveCodeBadge" style="display: inline-block; margin-bottom: 12px; padding: 5px 14px; border-radius: 999px; background: var(--bg-moss-soft); color: var(--text-moss); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;"></div>
         <p id="reserveSummary" style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 24px;"></p>
-        <button type="button" class="btn btn-outline" id="doneReserve">Back to Moss Café</button>
+        <button type="button" class="btn btn-outline" id="doneReserve">Kembali ke Elsha78 Café</button>
       </div>
     </div>
   </div>
 
   <script type="module">
     import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
-    import { DEFAULT_SITE_CONFIG, mergeSiteConfig } from './site-defaults.js';
+    import { DEFAULT_SITE_CONFIG, DEFAULT_MENU_ITEMS, mergeSiteConfig } from './site-defaults.js';
 
     /* =========================================
        CMS SITE CONFIG APPLICATOR (THEME & CONTENT)
@@ -1754,30 +1751,10 @@
     /* =========================================
        INTERACTIVE MENU DATA & TABS
        ========================================= */
-    const menuData = {
-      coffee: [
-        { name: 'Moss Signature Oat Latte', price: 'Rp 48k', desc: 'Double ristretto, velvety oat milk, subtle hint of toasted cardamom.', badge: 'House Favorite' },
-        { name: 'Flat White', price: 'Rp 42k', desc: 'Silky micro-foam poured over our seasonal washed Arabica blend.' },
-        { name: 'Manual Pour-Over V60', price: 'Rp 52k', desc: 'Rotating single-origin beans — bright floral notes with honey finish.' },
-        { name: 'Iced Honey Espresso Tonic', price: 'Rp 49k', desc: 'Crisp botanical tonic, raw forest honey, and fresh rosemary sprig.' },
-        { name: 'Cappuccino', price: 'Rp 42k', desc: 'Balanced espresso, steamed fresh milk, rich creamy foam.' },
-        { name: 'Cold Brew Concentrate', price: 'Rp 45k', desc: 'Steeped 18 hours for smooth cocoa and roasted hazelnut clarity.' }
-      ],
-      matcha: [
-        { name: 'Ceremonial Uji Matcha Latte', price: 'Rp 54k', desc: 'Stone-ground first-harvest Kyoto matcha whisked with creamy milk.', badge: 'Best Seller' },
-        { name: 'Pistachio Cream Matcha', price: 'Rp 58k', desc: 'Iced ceremonial matcha crowned with whipped roasted pistachio foam.' },
-        { name: 'Hojicha Roasted Latte', price: 'Rp 48k', desc: 'Warm nutty roasted green tea with lightly caramelized cane sugar.' },
-        { name: 'Yuzu Chamomile Cooler', price: 'Rp 46k', desc: 'Cold-steeped chamomile blossoms, sparkling water, and Japanese yuzu.' }
-      ],
-      bakery: [
-        { name: 'Pistachio Layer Cake', price: 'Rp 58k', desc: 'Light sponge layered with roasted pistachio cream and crushed nuts.', badge: 'Today\'s Pick' },
-        { name: 'Almond Croissant', price: 'Rp 46k', desc: 'French butter croissant filled with almond frangipane and toasted flakes.' },
-        { name: 'Blueberry Vanilla Tart', price: 'Rp 54k', desc: 'Crisp pâte sucrée shell, Madagascar vanilla custard, fresh blueberries.' },
-        { name: 'Cardamom Morning Bun', price: 'Rp 38k', desc: 'Soft brioche spiral brushed with browned butter and ground cardamom.' },
-        { name: 'Sea Salt Pain au Chocolat', price: 'Rp 44k', desc: 'Flaky laminated pastry folded around 70% dark Valrhona batons.' },
-        { name: 'Sourdough Country Toast', price: 'Rp 55k', desc: 'Whipped cultured butter, seasonal berry compote, or smashed avocado.' }
-      ]
-    };
+    const menuData = { coffee: [], matcha: [], bakery: [] };
+    DEFAULT_MENU_ITEMS.forEach(item => {
+      if (menuData[item.category]) menuData[item.category].push(item);
+    });
 
     const menuList = document.getElementById('menuList');
     const menuTabs = document.querySelectorAll('.menu-tab');
@@ -1788,12 +1765,12 @@
         <div class="menu-item">
           <div class="menu-item-top">
             <span class="menu-item-name">
-              ${item.name}
-              ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}
+              ${escapeHtml(item.name)}
+              ${item.badge ? `<span class="menu-badge">${escapeHtml(item.badge)}</span>` : ''}
             </span>
-            <span class="menu-item-price">${item.price}</span>
+            <span class="menu-item-price">${escapeHtml(item.price)}</span>
           </div>
-          <p class="menu-item-desc">${item.desc}</p>
+          <p class="menu-item-desc">${escapeHtml(item.desc)}</p>
         </div>
       `).join('');
     }
@@ -1818,7 +1795,7 @@
       });
     });
 
-    renderMenu('coffee');
+    renderMenu('bakery');
 
     /* =========================================
        NAVBAR SCROLL & MOBILE MENU
@@ -1923,7 +1900,7 @@
 
     function generateBookingCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = 'MOSS-';
+      let code = 'ELSHA-';
       for (let i = 0; i < 4; i++) {
         code += chars[Math.floor(Math.random() * chars.length)];
       }

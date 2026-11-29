@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moss Café — Admin &amp; CMS</title>
+  <title>Elsha78 Café — Admin &amp; CMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,500;1,500&family=Playfair+Display:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-ivory: #FAF6F0;
-      --bg-cream: #F3EDE3;
+      --bg-ivory: #FDF8F3;
+      --bg-cream: #F5E8DC;
       --bg-card: #FFFDF9;
-      --bg-moss: #2E3E26;
-      --bg-moss-hover: #23311D;
-      --bg-moss-soft: #E9EFE5;
-      --text-ink: #1F241B;
-      --text-body: #4E5247;
-      --text-muted: #76786D;
-      --text-moss: #314628;
-      --border-hairline: #E6DFD3;
-      --border-strong: #C9C1B3;
+      --bg-moss: #8E442D;
+      --bg-moss-hover: #733522;
+      --bg-moss-soft: #F4E4DC;
+      --text-ink: #2B1D17;
+      --text-body: #58473F;
+      --text-muted: #826E64;
+      --text-moss: #8E442D;
+      --border-hairline: #E9DDD1;
+      --border-strong: #CEBEB0;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
       --radius-pill: 999px;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'DM Serif Display', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -503,7 +503,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="index.html" class="brand">
-        <span>Moss <span class="brand-italic">Café</span></span>
+        <span>Elsha78 <span class="brand-italic">Café</span></span>
         <span style="font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-left: 4px;">Admin CMS</span>
       </a>
 
@@ -741,7 +741,7 @@
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:12px;">
-            <button type="button" id="resetDefaultBtn" class="btn btn-danger btn-sm">Reset Semua ke Default</button>
+            <button type="button" id="resetDefaultBtn" class="btn btn-danger btn-sm">Terapkan Tema &amp; Konten Default Elsha78</button>
             <button type="button" class="btn btn-primary" data-save-cms>Simpan Tampilan &rarr;</button>
           </div>
         </div>
@@ -919,7 +919,7 @@
               <h2 class="card-box-title" style="margin-bottom:2px;">Header Bagian Menu</h2>
               <p style="font-size:0.84rem;color:var(--text-muted);">Atur judul bagian menu atau import 16 menu bawaan ke Firestore agar bisa langsung diedit.</p>
             </div>
-            <button type="button" id="seedMenuBtn" class="btn btn-outline btn-sm">Import 16 Menu Bawaan</button>
+            <button type="button" id="seedMenuBtn" class="btn btn-outline btn-sm">Terapkan 20 Menu Elsha78</button>
           </div>
           <div class="grid-3" style="margin-top:14px;">
             <div class="form-group"><label>Eyebrow</label><input type="text" id="cmsMenuEyebrowInput" /></div>
@@ -940,18 +940,18 @@
               <div class="form-group">
                 <label for="menuCategory">Kategori</label>
                 <select id="menuCategory">
-                  <option value="coffee">Specialty Coffee</option>
-                  <option value="matcha">Matcha &amp; Botanicals</option>
-                  <option value="bakery">Fresh Bakery</option>
+                  <option value="bakery">Kuliner Palembang</option>
+                  <option value="coffee">Kopi &amp; Softdrink</option>
+                  <option value="matcha">Service Centre</option>
                 </select>
               </div>
               <div class="form-group" style="margin-top:10px;">
-                <label for="menuName">Nama Menu</label>
-                <input type="text" id="menuName" required placeholder="cth. Pistachio Oat Latte" />
+                <label for="menuName">Nama Menu / Layanan</label>
+                <input type="text" id="menuName" required placeholder="cth. Pempek Kapal Selam / Service LCD HP" />
               </div>
               <div class="form-group" style="margin-top:10px;">
                 <label for="menuPrice">Harga</label>
-                <input type="text" id="menuPrice" required placeholder="cth. Rp 52k" />
+                <input type="text" id="menuPrice" required placeholder="cth. Rp 28k / Mulai Rp 150k" />
               </div>
               <div class="form-group" style="margin-top:10px;">
                 <label for="menuDesc">Deskripsi</label>
@@ -1134,16 +1134,20 @@
         }
       });
 
-      // Seed default menu
+      // Seed / Replace with Elsha78 default menu
       document.getElementById('seedMenuBtn').addEventListener('click', async () => {
-        if (!confirm('Import 16 item menu bawaan ke Firestore?')) return;
+        if (!confirm('Ganti seluruh daftar menu di Firestore dengan 20 menu & layanan Elsha78 Café (Pempek, Tekwan, Softdrink, Service Centre)?')) return;
+        const existingSnap = await firestoreApi.getDocs(firestoreApi.collection(db, 'menu'));
+        for (const docSnap of existingSnap.docs) {
+          await firestoreApi.deleteDoc(firestoreApi.doc(db, 'menu', docSnap.id));
+        }
         for (const item of DEFAULT_MENU_ITEMS) {
           await firestoreApi.addDoc(firestoreApi.collection(db, 'menu'), {
             ...item,
             createdAt: firestoreApi.serverTimestamp()
           });
         }
-        showToast('16 menu bawaan berhasil di-import!');
+        showToast('20 menu & layanan Elsha78 Café berhasil diterapkan!');
       });
 
       // Reservation actions
@@ -1551,15 +1555,21 @@
       });
     }
 
+    const CATEGORY_LABELS = {
+      bakery: 'Kuliner Palembang',
+      coffee: 'Kopi & Softdrink',
+      matcha: 'Service Centre'
+    };
+
     function renderMenuTable() {
       const tbody = document.getElementById('menuBody');
       if (allMenuItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Belum ada menu di Firestore. Klik "Import 16 Menu Bawaan" atau tambah menu baru di kiri.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Belum ada menu di Firestore. Klik "Terapkan 20 Menu Elsha78" atau tambah menu baru di kiri.</td></tr>';
         return;
       }
       tbody.innerHTML = allMenuItems.map(item => `
         <tr style="${editingMenuId === item.id ? 'background: var(--bg-moss-soft);' : ''}">
-          <td style="text-transform: capitalize;">${escapeHtml(item.category)}</td>
+          <td>${escapeHtml(CATEGORY_LABELS[item.category] || item.category)}</td>
           <td>
             <strong>${escapeHtml(item.name)}</strong>
             ${item.badge ? `<span style="margin-left:6px;font-size:0.7rem;padding:2px 7px;border-radius:99px;background:var(--bg-moss-soft);color:var(--text-moss);">${escapeHtml(item.badge)}</span>` : ''}
