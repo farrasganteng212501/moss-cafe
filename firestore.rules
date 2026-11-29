@@ -1,39 +1,223 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model — Moss Café (Firebase Spark / Free Plan)
+// ===============================================================
+//
+// Collection: reservations
+// Document ID: auto-generated
+// Access: Public create (strictly validated); Admin-only read/update/delete
+// Fields:
+//   - bookingCode: string (required, 4..20 chars, immutable) - generated reservation code
+//   - name: string (required, 2..80 chars) - guest full name (PII)
+//   - phone: string (required, 6..25 chars) - guest phone/WhatsApp (PII)
+//   - date: string (required, YYYY-MM-DD format) - reservation date
+//   - time: string (required, 3..15 chars) - reservation time slot
+//   - guests: int (required, 1..20) - party size
+//   - seating: string (required, 1..60 chars) - seating preference
+//   - status: string (required, 'pending' on create; 'pending'|'confirmed'|'cancelled' on update)
+//   - notes: string (optional, 0..200 chars) - special request
+//   - createdAt: timestamp (optional, must equal request.time on create, immutable)
+//
+// Collection: menu
+// Document ID: auto-generated
+// Access: Public read; Admin-only create/update/delete
+// Fields:
+//   - category: string (required, 'coffee'|'matcha'|'bakery')
+//   - name: string (required, 1..100 chars)
+//   - price: string (required, 1..30 chars)
+//   - desc: string (optional, 0..300 chars)
+//   - badge: string (optional, 0..40 chars)
+//   - createdAt: timestamp (optional, immutable)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: settings
+// Document ID: 'site' ONLY
+// Access: Public read (for 'site'); Admin-only create/update/delete (for 'site')
+// Fields (all optional maps/lists with bounded sizes):
+//   - theme, colors, fonts, brand, hero, features, bakery, bakeryPicks,
+//     banner, menuHeader, about, contact, gallery, footer, updatedAt
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // =========================================================
-    // 1. RESERVATIONS — Tamu boleh membuat reservasi (create),
-    //    hanya admin yang login boleh melihat, mengubah, atau menghapus.
-    // =========================================================
-    match /reservations/{reservationId} {
-      allow create: if
-        request.resource.data.keys().hasAll([
-          'bookingCode', 'name', 'phone', 'date', 'time', 'guests', 'seating', 'status'
-        ])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() >= 2
-        && request.resource.data.name.size() <= 80
-        && request.resource.data.phone is string
-        && request.resource.data.phone.size() >= 6
-        && request.resource.data.phone.size() <= 25
-        && request.resource.data.date is string
-        && request.resource.data.time is string
-        && request.resource.data.seating is string
-        && request.resource.data.status == 'pending';
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
 
-      allow read, update, delete: if request.auth != null;
+    // Check if the user is authenticated (Admin account created in Firebase Console)
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
-    // =========================================================
-    // 2. MENU — Publik boleh membaca menu,
-    //    hanya admin yang login boleh menambah/edit/hapus menu.
-    // =========================================================
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields are not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate required string with min/max length
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    // Validate optional string (if present, must be string within bounds)
+    function validOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    // Validate optional timestamp
+    function validOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // Validate optional map with max key count
+    function validOptionalMap(data, field, maxKeys) {
+      return !(field in data) ||
+             (data[field] is map && data[field].keys().size() <= maxKeys);
+    }
+
+    // Validate optional map or list with max size
+    function validOptionalMapOrList(data, field, maxItems) {
+      return !(field in data) ||
+             (data[field] is map && data[field].keys().size() <= maxItems) ||
+             (data[field] is list && data[field].size() <= maxItems);
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update)
+    // ===============================================================
+
+    function isValidReservation(data) {
+      return hasRequiredFields([
+               'bookingCode', 'name', 'phone', 'date', 'time', 'guests', 'seating', 'status'
+             ]) &&
+             hasOnlyAllowedFields([
+               'bookingCode', 'name', 'phone', 'date', 'time', 'guests', 'seating', 'notes', 'status', 'createdAt'
+             ]) &&
+             validStringLength(data, 'bookingCode', 4, 20) &&
+             validStringLength(data, 'name', 2, 80) &&
+             validStringLength(data, 'phone', 6, 25) &&
+             data.date is string &&
+             data.date.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             validStringLength(data, 'time', 3, 15) &&
+             data.guests is int &&
+             data.guests >= 1 &&
+             data.guests <= 20 &&
+             validStringLength(data, 'seating', 1, 60) &&
+             validOptionalString(data, 'notes', 0, 200) &&
+             data.status in ['pending', 'confirmed', 'cancelled'] &&
+             validOptionalTimestamp(data, 'createdAt');
+    }
+
+    function isValidMenuItem(data) {
+      return hasRequiredFields(['category', 'name', 'price']) &&
+             hasOnlyAllowedFields(['category', 'name', 'price', 'desc', 'badge', 'createdAt', 'updatedAt']) &&
+             data.category in ['coffee', 'matcha', 'bakery'] &&
+             validStringLength(data, 'name', 1, 100) &&
+             validStringLength(data, 'price', 1, 30) &&
+             validOptionalString(data, 'desc', 0, 300) &&
+             validOptionalString(data, 'badge', 0, 40) &&
+             validOptionalTimestamp(data, 'createdAt') &&
+             validOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidSiteSettings(data) {
+      return data is map &&
+             data.keys().size() > 0 &&
+             hasOnlyAllowedFields([
+               'theme', 'colors', 'fonts', 'brand', 'hero', 'features',
+               'bakery', 'bakeryPicks', 'banner', 'menuHeader', 'about',
+               'contact', 'gallery', 'footer', 'updatedAt'
+             ]) &&
+             validOptionalMap(data, 'theme', 30) &&
+             validOptionalMap(data, 'colors', 30) &&
+             validOptionalMap(data, 'fonts', 15) &&
+             validOptionalMap(data, 'brand', 15) &&
+             validOptionalMap(data, 'hero', 20) &&
+             validOptionalMapOrList(data, 'features', 12) &&
+             validOptionalMap(data, 'bakery', 20) &&
+             validOptionalMapOrList(data, 'bakeryPicks', 20) &&
+             validOptionalMap(data, 'banner', 20) &&
+             validOptionalMap(data, 'menuHeader', 15) &&
+             validOptionalMap(data, 'about', 20) &&
+             validOptionalMap(data, 'contact', 20) &&
+             validOptionalMapOrList(data, 'gallery', 20) &&
+             validOptionalMap(data, 'footer', 15) &&
+             validOptionalTimestamp(data, 'updatedAt');
+    }
+
+    // ===============================================================
+    // 1. RESERVATIONS
+    //    Public create with strict validation; Admin-only read/update/delete.
+    // ===============================================================
+    match /reservations/{reservationId} {
+      allow create: if isValidReservation(request.resource.data) &&
+                       request.resource.data.status == 'pending' &&
+                       (!('createdAt' in request.resource.data) ||
+                        request.resource.data.createdAt == request.time);
+
+      allow read: if isAuthenticated();
+
+      allow update: if isAuthenticated() &&
+                       isValidReservation(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['bookingCode', 'createdAt']);
+
+      allow delete: if isAuthenticated();
+    }
+
+    // ===============================================================
+    // 2. MENU
+    //    Public read; Admin-only create/update/delete with schema validation.
+    // ===============================================================
     match /menu/{itemId} {
       allow read: if true;
-      allow write: if request.auth != null;
+
+      allow create: if isAuthenticated() &&
+                       isValidMenuItem(request.resource.data);
+
+      allow update: if isAuthenticated() &&
+                       isValidMenuItem(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['createdAt']);
+
+      allow delete: if isAuthenticated();
+    }
+
+    // ===============================================================
+    // 3. SETTINGS (Site Configuration)
+    //    Public read & Admin-only write, strictly scoped to docId == 'site'.
+    // ===============================================================
+    match /settings/{docId} {
+      allow read: if docId == 'site';
+
+      allow create, update: if isAuthenticated() &&
+                               docId == 'site' &&
+                               isValidSiteSettings(request.resource.data);
+
+      allow delete: if isAuthenticated() && docId == 'site';
+    }
+
+    // ===============================================================
+    // DEFAULT DENY — Block all other collections and subcollections
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
-

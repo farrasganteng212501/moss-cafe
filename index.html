@@ -7,7 +7,7 @@
   <meta name="description" content="Moss Café — A calm botanical café with specialty coffee, fresh morning bakes, and lush indoor greenery." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================
@@ -1130,7 +1130,7 @@
           <path d="M14 15C10 15 6 12.2 6 7C10.5 7 14 9.8 14 15Z" />
           <path d="M14 13C18 13 22 10.2 22 5C17.5 5 14 7.8 14 13Z" />
         </svg>
-        <span>Moss<span class="brand-italic">Café</span></span>
+        <span><span data-brand-reg>Moss</span><span class="brand-italic" data-brand-it>Café</span></span>
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -1174,30 +1174,26 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="home">
       <div class="hero-bg">
-        <img src="assets/hero-cafe.jpg" alt="Sunlit interior of Moss Café with hanging greenery, rattan chair, and ceramic latte cup" />
+        <img id="cmsHeroImg" src="assets/hero-cafe.jpg" alt="Sunlit interior of Moss Café with hanging greenery, rattan chair, and ceramic latte cup" />
       </div>
       <div class="hero-overlay"></div>
 
       <div class="container">
         <div class="hero-content">
-          <p class="eyebrow hero-eyebrow">
-            <span>Coffee</span>
-            <span aria-hidden="true">&bull;</span>
-            <span>Bakery</span>
-            <span aria-hidden="true">&bull;</span>
-            <span>Plants</span>
+          <p class="eyebrow hero-eyebrow" id="cmsHeroEyebrow">
+            COFFEE &bull; BAKERY &bull; PLANTS
           </p>
           <h1 class="serif-title hero-title">
-            Moss <span class="serif-italic">Café</span>
+            <span data-brand-reg>Moss</span> <span class="serif-italic" data-brand-it>Café</span>
           </h1>
-          <p class="hero-desc">
+          <p class="hero-desc" id="cmsHeroDesc">
             A calm café with good coffee, fresh bakes and plenty of green.
           </p>
           <div class="hero-cta">
             <a href="#menu" class="btn btn-primary">
-              Visit Menu <span aria-hidden="true">&rarr;</span>
+              <span id="cmsHeroPrimaryBtn">Visit Menu</span> <span aria-hidden="true">&rarr;</span>
             </a>
-            <a href="#gallery" class="btn btn-outline">
+            <a href="#gallery" class="btn btn-outline" id="cmsHeroSecondaryBtn">
               Our Space
             </a>
           </div>
@@ -1217,7 +1213,7 @@
               <path d="M15.5 9.5c0-1.5 1.2-2 1.2-3.5" />
               <line x1="5" y1="27" x2="22" y2="27" />
             </svg>
-            <span class="feature-label">Specialty Coffee</span>
+            <span class="feature-label" data-feature-idx="0">Specialty Coffee</span>
           </div>
 
           <div class="feature-item">
@@ -1228,7 +1224,7 @@
               <path d="M9 14.5c-.8 2.5-.8 6 .4 9" />
               <path d="M23 14.5c.8 2.5.8 6-.4 9" />
             </svg>
-            <span class="feature-label">Fresh Bakes</span>
+            <span class="feature-label" data-feature-idx="1">Fresh Bakes</span>
           </div>
 
           <div class="feature-item">
@@ -1237,7 +1233,7 @@
               <path d="M16 17c-4.8 0-8.5-3.2-8.5-8.5 5 0 8.5 3.2 8.5 8.5Z" />
               <path d="M16 14.5c4.8 0 8.5-3.2 8.5-8.5-5 0-8.5 3.2-8.5 8.5Z" />
             </svg>
-            <span class="feature-label">Indoor Greenery</span>
+            <span class="feature-label" data-feature-idx="2">Indoor Greenery</span>
           </div>
 
           <div class="feature-item">
@@ -1248,7 +1244,7 @@
               <path d="M22 19l1 7" />
               <line x1="9.5" y1="23" x2="22.5" y2="23" />
             </svg>
-            <span class="feature-label">Cozy Seating</span>
+            <span class="feature-label" data-feature-idx="3">Cozy Seating</span>
           </div>
         </div>
       </div>
@@ -1260,16 +1256,16 @@
         <div class="bakery-layout reveal">
           <!-- Left arched interior image -->
           <div class="arch-frame">
-            <img src="assets/interior-arch.jpg" alt="Sunlit arched wooden shelves with trailing potted plants and warm globe lamp inside Moss Café" />
+            <img id="cmsArchImg" src="assets/interior-arch.jpg" alt="Sunlit arched wooden shelves with trailing potted plants and warm globe lamp inside Moss Café" />
           </div>
 
           <!-- Right Bakery Picks carousel -->
           <div>
             <div class="bakery-header">
               <div>
-                <p class="eyebrow">Today's Favorites</p>
+                <p class="eyebrow" id="cmsBakeryEyebrow">Today's Favorites</p>
                 <h2 class="serif-title bakery-heading">
-                  Bakery <span class="serif-italic">Picks</span>
+                  <span id="cmsBakeryTitleReg">Bakery</span> <span class="serif-italic" id="cmsBakeryTitleIt">Picks</span>
                 </h2>
               </div>
 
@@ -1298,21 +1294,21 @@
       <div class="container">
         <div class="botanical-banner reveal">
           <div class="botanical-banner-bg">
-            <img src="assets/banner-latte.jpg" alt="Speckled stoneware cup with rosetta latte art on a warm oak table surrounded by moss-green foliage" />
+            <img id="cmsBannerImg" src="assets/banner-latte.jpg" alt="Speckled stoneware cup with rosetta latte art on a warm oak table surrounded by moss-green foliage" />
           </div>
           <div class="botanical-banner-overlay"></div>
 
           <div class="botanical-banner-content">
-            <span class="eyebrow banner-eyebrow">More Than a Café</span>
+            <span class="eyebrow banner-eyebrow" id="cmsBannerEyebrow">More Than a Café</span>
             <div class="banner-rule"></div>
             <h2 class="banner-title">
-              Coffee, Bakes<br />&amp; Green Vibes.
+              <span id="cmsBannerLine1">Coffee, Bakes</span><br /><span id="cmsBannerLine2">&amp; Green Vibes.</span>
             </h2>
-            <p class="banner-text">
+            <p class="banner-text" id="cmsBannerDesc">
               Slow mornings steeped in single-origin espresso, warm laminated pastry, and sunlit leaves.
             </p>
             <a href="#menu" class="btn btn-light">
-              Explore Full Menu <span aria-hidden="true">&rarr;</span>
+              <span id="cmsBannerBtn">Explore Full Menu</span> <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>
@@ -1323,9 +1319,9 @@
     <section class="menu-section" id="menu">
       <div class="container">
         <div class="section-header-center reveal">
-          <p class="eyebrow">Seasonal Selections</p>
-          <h2 class="serif-title">Our <span class="serif-italic">Menu</span></h2>
-          <p>
+          <p class="eyebrow" id="cmsMenuEyebrow">Seasonal Selections</p>
+          <h2 class="serif-title"><span id="cmsMenuTitleReg">Our</span> <span class="serif-italic" id="cmsMenuTitleIt">Menu</span></h2>
+          <p id="cmsMenuDesc">
             Small-batch roasted beans and pastries baked fresh every morning at 06:30.
           </p>
         </div>
@@ -1347,42 +1343,42 @@
       <div class="container">
         <div class="about-grid reveal" id="gallery">
           <div>
-            <p class="eyebrow">Our Philosophy</p>
+            <p class="eyebrow" id="cmsAboutEyebrow">Our Philosophy</p>
             <h2 class="serif-title about-title">
-              A quiet sanctuary of <span class="serif-italic">sunlight &amp; craft</span>
+              <span id="cmsAboutTitleReg">A quiet sanctuary of</span> <span class="serif-italic" id="cmsAboutTitleIt">sunlight &amp; craft</span>
             </h2>
-            <p class="about-text">
+            <p class="about-text" id="cmsAboutP1">
               Born from a love for unhurried mornings and botanical living, Moss Café pairs thoughtfully sourced Arabica beans with laminated pastries and over forty varieties of indoor greenery.
             </p>
-            <p class="about-text">
+            <p class="about-text" id="cmsAboutP2">
               Whether you drop in for a quick cortado by the window or settle into our arched reading nook for the afternoon, every corner is designed to let you breathe a little slower.
             </p>
 
             <div class="stats-row">
               <div>
-                <div class="stat-num">100%</div>
-                <div class="stat-label">Single-origin Arabica</div>
+                <div class="stat-num" data-stat-val="0">100%</div>
+                <div class="stat-label" data-stat-lbl="0">Single-origin Arabica</div>
               </div>
               <div>
-                <div class="stat-num">06:30</div>
-                <div class="stat-label">Baked fresh daily</div>
+                <div class="stat-num" data-stat-val="1">06:30</div>
+                <div class="stat-label" data-stat-lbl="1">Baked fresh daily</div>
               </div>
               <div>
-                <div class="stat-num">40+</div>
-                <div class="stat-label">Indoor plant varieties</div>
+                <div class="stat-num" data-stat-val="2">40+</div>
+                <div class="stat-label" data-stat-lbl="2">Indoor plant varieties</div>
               </div>
             </div>
           </div>
 
           <div class="gallery-mosaic">
             <div class="gallery-tile tall">
-              <img src="assets/interior-arch.jpg" alt="Arched sunlit botanical reading corner" />
+              <img id="cmsGalleryImg1" src="assets/interior-arch.jpg" alt="Arched sunlit botanical reading corner" />
             </div>
             <div class="gallery-tile">
-              <img src="assets/hero-cafe.jpg" alt="Rattan chair and oak table beside sunlit window" />
+              <img id="cmsGalleryImg2" src="assets/hero-cafe.jpg" alt="Rattan chair and oak table beside sunlit window" />
             </div>
             <div class="gallery-tile">
-              <img src="assets/banner-latte.jpg" alt="Handcrafted rosetta latte art in stoneware cup" />
+              <img id="cmsGalleryImg3" src="assets/banner-latte.jpg" alt="Handcrafted rosetta latte art in stoneware cup" />
             </div>
           </div>
         </div>
@@ -1394,11 +1390,11 @@
       <div class="container">
         <div class="visit-card reveal">
           <div>
-            <p class="eyebrow">Visit Moss Café</p>
+            <p class="eyebrow" id="cmsContactEyebrow">Visit Moss Café</p>
             <h2 class="serif-title visit-title">
-              Find your <span class="serif-italic">calm corner</span>
+              <span id="cmsContactTitleReg">Find your</span> <span class="serif-italic" id="cmsContactTitleIt">calm corner</span>
             </h2>
-            <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 24px;">
+            <p id="cmsContactDesc" style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 24px;">
               Walk-ins are always welcome. For weekend brunch or group tables, reserve ahead so we can save your sunlit spot.
             </p>
             <button type="button" class="btn btn-primary" data-open-reserve>
@@ -1408,19 +1404,19 @@
 
           <div class="visit-block">
             <h4>Opening Hours</h4>
-            <p><strong>Mon – Fri</strong> &nbsp; 07:30 – 19:00</p>
-            <p><strong>Sat – Sun</strong> &nbsp; 08:00 – 20:00</p>
-            <p style="margin-top: 14px; color: var(--text-muted); font-size: 0.85rem;">
+            <p><strong>Mon – Fri</strong> &nbsp; <span id="cmsWeekdayHours">07:30 – 19:00</span></p>
+            <p><strong>Sat – Sun</strong> &nbsp; <span id="cmsWeekendHours">08:00 – 20:00</span></p>
+            <p id="cmsLastOrderNote" style="margin-top: 14px; color: var(--text-muted); font-size: 0.85rem;">
               Last kitchen &amp; bakery order 30 minutes before closing.
             </p>
           </div>
 
           <div class="visit-block">
             <h4>Location &amp; Contact</h4>
-            <p>Jl. Kemang Botanical No. 18<br />Jakarta Selatan, 12730</p>
-            <p style="margin-top: 12px;">+62 21 5550 1842</p>
-            <p>hello@mosscafe.id</p>
-            <p style="margin-top: 8px; color: var(--text-moss); font-weight: 500;">@mosscafe.botanical</p>
+            <p><span id="cmsAddress1">Jl. Kemang Botanical No. 18</span><br /><span id="cmsAddress2">Jakarta Selatan, 12730</span></p>
+            <p id="cmsPhone" style="margin-top: 12px;">+62 21 5550 1842</p>
+            <p id="cmsEmail">hello@mosscafe.id</p>
+            <p id="cmsInstagram" style="margin-top: 8px; color: var(--text-moss); font-weight: 500;">@mosscafe.botanical</p>
           </div>
         </div>
       </div>
@@ -1436,7 +1432,7 @@
           <path d="M14 15C10 15 6 12.2 6 7C10.5 7 14 9.8 14 15Z" />
           <path d="M14 13C18 13 22 10.2 22 5C17.5 5 14 7.8 14 13Z" />
         </svg>
-        <span>Moss<span class="brand-italic">Café</span></span>
+        <span><span data-brand-reg>Moss</span><span class="brand-italic" data-brand-it>Café</span></span>
       </a>
 
       <div class="footer-links">
@@ -1448,7 +1444,7 @@
         <a href="admin.html">Admin</a>
       </div>
 
-      <span>&copy; 2026 Moss Café. All rights reserved.</span>
+      <span id="cmsCopyright">&copy; 2026 Moss Café. All rights reserved.</span>
     </div>
   </footer>
 
@@ -1548,6 +1544,112 @@
 
   <script type="module">
     import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
+    import { DEFAULT_SITE_CONFIG, mergeSiteConfig } from './site-defaults.js';
+
+    /* =========================================
+       CMS SITE CONFIG APPLICATOR (THEME & CONTENT)
+       ========================================= */
+    let bakeryPages = [];
+
+    function chunkArray(arr, size) {
+      const out = [];
+      for (let i = 0; i < arr.length; i += size) {
+        out.push(arr.slice(i, i + size));
+      }
+      return out.length ? out : [[]];
+    }
+
+    function applySiteConfig(rawConfig) {
+      const cfg = mergeSiteConfig(rawConfig);
+      const root = document.documentElement;
+
+      // 1. Theme & Typography
+      root.style.setProperty('--bg-ivory', cfg.theme.bgIvory);
+      root.style.setProperty('--bg-cream', cfg.theme.bgCream);
+      root.style.setProperty('--bg-card', cfg.theme.bgCream);
+      root.style.setProperty('--bg-moss', cfg.theme.bgMoss);
+      root.style.setProperty('--bg-moss-hover', cfg.theme.bgMoss);
+      root.style.setProperty('--text-moss', cfg.theme.bgMoss);
+      root.style.setProperty('--text-ink', cfg.theme.textInk);
+      root.style.setProperty('--font-serif', `'${cfg.theme.serifFont}', Georgia, serif`);
+
+      // 2. Brand & Title
+      document.title = cfg.brand.pageTitle;
+      document.querySelectorAll('[data-brand-reg]').forEach(el => el.textContent = cfg.brand.nameRegular);
+      document.querySelectorAll('[data-brand-it]').forEach(el => el.textContent = cfg.brand.nameItalic);
+      const copyrightEl = document.getElementById('cmsCopyright');
+      if (copyrightEl) copyrightEl.textContent = cfg.brand.copyright;
+
+      // 3. Hero
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+      const setSrc = (id, val) => { const el = document.getElementById(id); if (el && val) el.src = val; };
+
+      setTxt('cmsHeroEyebrow', cfg.hero.eyebrow);
+      setTxt('cmsHeroDesc', cfg.hero.description);
+      setTxt('cmsHeroPrimaryBtn', cfg.hero.primaryBtn);
+      setTxt('cmsHeroSecondaryBtn', cfg.hero.secondaryBtn);
+      setSrc('cmsHeroImg', cfg.hero.image);
+      setSrc('cmsGalleryImg2', cfg.hero.image);
+
+      // 4. Feature Strip
+      cfg.features.forEach((label, idx) => {
+        const el = document.querySelector(`[data-feature-idx="${idx}"]`);
+        if (el) el.textContent = label;
+      });
+
+      // 5. Bakery Picks
+      setTxt('cmsBakeryEyebrow', cfg.bakery.eyebrow);
+      setTxt('cmsBakeryTitleReg', cfg.bakery.titleRegular);
+      setTxt('cmsBakeryTitleIt', cfg.bakery.titleItalic);
+      setSrc('cmsArchImg', cfg.bakery.archImage);
+      setSrc('cmsGalleryImg1', cfg.bakery.archImage);
+
+      bakeryPages = chunkArray(cfg.bakery.items, 3);
+      currentBakeryPage = 0;
+      renderBakeryPage();
+
+      // 6. Botanical Banner
+      setTxt('cmsBannerEyebrow', cfg.banner.eyebrow);
+      setTxt('cmsBannerLine1', cfg.banner.titleLine1);
+      setTxt('cmsBannerLine2', cfg.banner.titleLine2);
+      setTxt('cmsBannerDesc', cfg.banner.description);
+      setTxt('cmsBannerBtn', cfg.banner.buttonText);
+      setSrc('cmsBannerImg', cfg.banner.image);
+      setSrc('cmsGalleryImg3', cfg.banner.image);
+
+      // 7. Menu Header
+      setTxt('cmsMenuEyebrow', cfg.menuHeader.eyebrow);
+      setTxt('cmsMenuTitleReg', cfg.menuHeader.titleRegular);
+      setTxt('cmsMenuTitleIt', cfg.menuHeader.titleItalic);
+      setTxt('cmsMenuDesc', cfg.menuHeader.description);
+
+      // 8. About & Stats
+      setTxt('cmsAboutEyebrow', cfg.about.eyebrow);
+      setTxt('cmsAboutTitleReg', cfg.about.titleRegular);
+      setTxt('cmsAboutTitleIt', cfg.about.titleItalic);
+      setTxt('cmsAboutP1', cfg.about.paragraph1);
+      setTxt('cmsAboutP2', cfg.about.paragraph2);
+      cfg.about.stats.forEach((st, idx) => {
+        const vEl = document.querySelector(`[data-stat-val="${idx}"]`);
+        const lEl = document.querySelector(`[data-stat-lbl="${idx}"]`);
+        if (vEl) vEl.textContent = st.value;
+        if (lEl) lEl.textContent = st.label;
+      });
+
+      // 9. Contact
+      setTxt('cmsContactEyebrow', cfg.contact.eyebrow);
+      setTxt('cmsContactTitleReg', cfg.contact.titleRegular);
+      setTxt('cmsContactTitleIt', cfg.contact.titleItalic);
+      setTxt('cmsContactDesc', cfg.contact.description);
+      setTxt('cmsWeekdayHours', cfg.contact.weekdayHours);
+      setTxt('cmsWeekendHours', cfg.contact.weekendHours);
+      setTxt('cmsLastOrderNote', cfg.contact.lastOrderNote);
+      setTxt('cmsAddress1', cfg.contact.addressLine1);
+      setTxt('cmsAddress2', cfg.contact.addressLine2);
+      setTxt('cmsPhone', cfg.contact.phone);
+      setTxt('cmsEmail', cfg.contact.email);
+      setTxt('cmsInstagram', cfg.contact.instagram);
+    }
 
     /* =========================================
        FIREBASE FIRESTORE CLIENT (GRATIS / SPARK)
@@ -1565,72 +1667,53 @@
         const app = initializeApp(firebaseConfig);
         db = firestore.getFirestore(app);
         firestoreApi = firestore;
-        await syncMenuFromFirestore();
+        await Promise.all([
+          syncSiteConfigFromFirestore(),
+          syncMenuFromFirestore()
+        ]);
       } catch (err) {
         console.warn('Firebase init fallback to local mode:', err);
+      }
+    }
+
+    async function syncSiteConfigFromFirestore() {
+      if (!db || !firestoreApi) return;
+      try {
+        const snap = await firestoreApi.getDoc(firestoreApi.doc(db, 'settings', 'site'));
+        if (snap.exists()) {
+          applySiteConfig(snap.data());
+        }
+      } catch (err) {
+        console.warn('Could not load Firestore site settings, using defaults:', err);
       }
     }
     /* =========================================
        BAKERY PICKS CAROUSEL DATA & LOGIC
        ========================================= */
-    const bakeryPages = [
-      [
-        {
-          title: 'Pistachio Cake',
-          meta: 'Rp 58k • Roasted Bronte pistachio & mascarpone',
-          image: 'assets/bakery-pistachio.jpg',
-          alt: 'Slice of layered pistachio cake with crushed pistachios on ceramic plate'
-        },
-        {
-          title: 'Almond Croissant',
-          meta: 'Rp 46k • Twice-baked butter pastry & frangipane',
-          image: 'assets/bakery-croissant.jpg',
-          alt: 'Golden flaky almond croissant topped with toasted sliced almonds'
-        },
-        {
-          title: 'Blueberry Tart',
-          meta: 'Rp 54k • Vanilla bean custard & fresh berries',
-          image: 'assets/bakery-blueberry.jpg',
-          alt: 'Freshly baked blueberry tart on handmade matte cream plate'
-        }
-      ],
-      [
-        {
-          title: 'Honey Almond Croissant',
-          meta: 'Rp 48k • Wildflower honey glaze & toasted flakes',
-          image: 'assets/bakery-croissant.jpg',
-          alt: 'Golden flaky almond croissant on cream plate'
-        },
-        {
-          title: 'Berry Vanilla Galette',
-          meta: 'Rp 52k • Flaky pastry crust & Madagascar vanilla',
-          image: 'assets/bakery-blueberry.jpg',
-          alt: 'Artisanal blueberry tart with vanilla custard'
-        },
-        {
-          title: 'Matcha Pistachio Slice',
-          meta: 'Rp 62k • Ceremonial Uji matcha & pistachio cream',
-          image: 'assets/bakery-pistachio.jpg',
-          alt: 'Pistachio layer sponge cake slice'
-        }
-      ]
-    ];
-
     let currentBakeryPage = 0;
     const bakeryGrid = document.getElementById('bakeryGrid');
     const bakeryDots = document.getElementById('bakeryDots');
     const prevBakeryBtn = document.getElementById('prevBakery');
     const nextBakeryBtn = document.getElementById('nextBakery');
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderBakeryPage() {
-      const items = bakeryPages[currentBakeryPage];
+      const items = bakeryPages[currentBakeryPage] || [];
       bakeryGrid.innerHTML = items.map(item => `
         <article class="bakery-card">
           <div class="bakery-img-wrap">
-            <img src="${item.image}" alt="${item.alt}" loading="lazy" />
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || item.title)}" loading="lazy" />
           </div>
-          <h3 class="bakery-card-title">${item.title}</h3>
-          <p class="bakery-card-meta">${item.meta}</p>
+          <h3 class="bakery-card-title">${escapeHtml(item.title)}</h3>
+          <p class="bakery-card-meta">${escapeHtml(item.meta)}</p>
         </article>
       `).join('');
 
@@ -1639,7 +1722,7 @@
       `).join('');
 
       prevBakeryBtn.disabled = currentBakeryPage === 0;
-      nextBakeryBtn.disabled = currentBakeryPage === bakeryPages.length - 1;
+      nextBakeryBtn.disabled = currentBakeryPage >= bakeryPages.length - 1;
     }
 
     prevBakeryBtn.addEventListener('click', () => {
@@ -1656,7 +1739,7 @@
       }
     });
 
-    renderBakeryPage();
+    applySiteConfig(DEFAULT_SITE_CONFIG);
 
     /* =========================================
        INTERACTIVE MENU DATA & TABS
